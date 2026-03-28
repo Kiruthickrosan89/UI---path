@@ -1,0 +1,100 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="NumberGuessingGame_v8" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Number Guessing Game" sap:VirtualizedContainerService.HintSize="961,1360" sap2010:WorkflowViewState.IdRef="Sequence_2">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="RandomNumber" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="InitialGuess" />
+      <Variable x:TypeArguments="x:String" Default="&quot;&quot;" Name="InitialGuessString" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Assign DisplayName="Set Random Number" sap:VirtualizedContainerService.HintSize="496,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[RandomNumber]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">[New Random().Next(1, 101)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <While DisplayName="Loop Until Correct" sap:VirtualizedContainerService.HintSize="496,1048" sap2010:WorkflowViewState.IdRef="While_1" Condition="[InitialGuess &lt;&gt; RandomNumber]">
+      <Sequence DisplayName="Guess Sequence" sap:VirtualizedContainerService.HintSize="450,854" sap2010:WorkflowViewState.IdRef="Sequence_1">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <Assign DisplayName="Reset GuessString" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_2">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[InitialGuessString]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[""]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Ask for Guess" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_3">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[InitialGuessString]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[Microsoft.VisualBasic.Interaction.InputBox("Guess a number between 1 and 100", "Number Guessing Game", "")]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <If Condition="[String.IsNullOrEmpty(InitialGuessString)]" DisplayName="Is Input Empty?" sap:VirtualizedContainerService.HintSize="416,223" sap2010:WorkflowViewState.IdRef="If_1">
+          <If.Then>
+            <Assign DisplayName="Set Guess = 0" sap2010:WorkflowViewState.IdRef="Assign_4">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Int32">[InitialGuess]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+              </Assign.Value>
+            </Assign>
+          </If.Then>
+          <If.Else>
+            <Assign DisplayName="Parse Guess to Int" sap2010:WorkflowViewState.IdRef="Assign_5">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Int32">[InitialGuess]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Int32">[Integer.Parse(InitialGuessString.Trim())]</InArgument>
+              </Assign.Value>
+            </Assign>
+          </If.Else>
+        </If>
+        <If Condition="[InitialGuess &gt; RandomNumber]" DisplayName="Is Guess Too High?" sap:VirtualizedContainerService.HintSize="416,201" sap2010:WorkflowViewState.IdRef="If_2">
+          <If.Then>
+            <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Incorrect Guess" DisplayName="Too High" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[&quot;Your guess is too big. Try a smaller number.&quot;]" />
+          </If.Then>
+        </If>
+        <If Condition="[InitialGuess &lt; RandomNumber]" DisplayName="Is Guess Too Low?" sap2010:WorkflowViewState.IdRef="If_3">
+          <If.Then>
+            <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Incorrect Guess" DisplayName="Too Low" sap2010:WorkflowViewState.IdRef="MessageBox_2" Text="[&quot;Your guess is too small. Try a bigger number.&quot;]" />
+          </If.Then>
+        </If>
+      </Sequence>
+    </While>
+    <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Correct!" DisplayName="Congratulations" sap:VirtualizedContainerService.HintSize="496,114" sap2010:WorkflowViewState.IdRef="MessageBox_3" Text="[&quot;Congratulations! You guessed correctly! The number was &quot; + RandomNumber.ToString()]" />
+  </Sequence>
+</Activity>
